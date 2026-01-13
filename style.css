@@ -1,0 +1,177 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f9fafb;
+  color: #0f172a;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 3rem;
+  background: rgb(221, 227, 229);
+  align-items: center;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.navbar li {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.navbar .btn {
+  background: #2563eb;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+}
+
+/* HERO */
+.hero {
+  height: 90vh;
+  background: url("hero1.avif") center/cover no-repeat;
+  position: relative;
+}
+
+.hero-overlay {
+  background: rgba(0,0,0,0.55);
+  height: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+/* HERO CONTENT */
+.hero-content {
+  text-align: center;
+  max-width: 520px;
+  z-index: 4;
+}
+
+.hero-content h1 {
+  font-size: 3.2rem;
+  margin: 1rem 0;
+}
+
+.hero-content h1 span {
+  color: #60a5fa;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
+
+/* BADGE */
+.badge {
+  background: rgba(255,255,255,0.2);
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+/* BUTTONS */
+.hero-buttons {
+  margin-top: 2rem;
+}
+
+.hero-buttons button {
+  padding: 0.8rem 1.6rem;
+  border-radius: 30px;
+  border: none;
+  margin-right: 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.primary {
+  background: #3b82f6;
+  color: white;
+}
+
+.secondary {
+  background: white;
+  color: #1e40af;
+}
+
+/* FLOATING IMAGES */
+.floating-images {
+ 
+  top: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+ 
+}
+
+.floating-images.left {
+  left: 4%;
+}
+
+.floating-images.right {
+  right: 4%;
+}
+
+.floating-images img {
+  width: 150px;
+  height: 150px;
+  border-radius: 22px;
+  object-fit: cover;
+  animation: float 5s ease-in-out infinite;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+.floating-images img:nth-child(2) {
+  animation-delay: 1s;
+}
+
+.floating-images img:nth-child(3) {
+  animation-delay: 2s;
+}
+
+/* ANIMATION */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+/* SERVICES */
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  padding: 4rem 8%;
+}
+
+.service-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .floating-images {
+    display: none;
+  }
+
+  .hero-content h1 {
+    font-size: 2.4rem;
+  }
+}
