@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Login | Knight Guide</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="logo">🛡️ Knight Guide</div>
+    <ul>
+      <li onclick="location.href='index.html'">Home</li>
+      <li onclick="location.href='explore.html'">Explore</li>
+      <li onclick="location.href='plan.html'" id="planTripNav">Plan Trip</li>
+      <li onclick="location.href='volunteers.html'">Volunteers</li>
+      <li class="btn" id="signInBtn" onclick="location.href='login.html'">Sign In</li>
+    </ul>
+  </nav>
+
+  <!-- LOGIN BACKGROUND -->
+<div class="login-bg">
+  <div class="auth-card">
+
+    <div class="tabs">
+      <button class="active" onclick="showLogin()">Login</button>
+      <button onclick="showSignup()">Signup</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Password">
+      <button class="auth-btn">Login</button>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="signupForm" class="hidden">
+      <input type="text" placeholder="Full Name">
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Password">
+      <button class="auth-btn">Create Account</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function showLogin() {
+    document.getElementById("loginForm").style.display = "block";
+    document.getElementById("signupForm").style.display = "none";
+  }
+
+  function showSignup() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("signupForm").style.display = "block";
+  }
+</script>
+
+</body>
+</html>

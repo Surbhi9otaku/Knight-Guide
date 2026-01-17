@@ -1,92 +1,84 @@
-/* Smooth scroll helper */
-function scrollToSection(sectionClass) {
-  const section = document.querySelector(sectionClass);
-  if (section) {
-    section.scrollIntoView({ behavior: "smooth" });
-  }
-}
 
-/* NAVBAR BUTTONS */
-document.addEventListener("DOMContentLoaded", () => {
-  const planTripBtn = document.querySelector(".primary");
-  const exploreBtn = document.querySelector(".secondary");
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
 
-  const navHome = document.querySelector("li:nth-child(1)");
-  const navPlan = document.querySelector("li:nth-child(2)");
-  const navExplore = document.querySelector("li:nth-child(3)");
-  const navVolunteer = document.querySelector("li:nth-child(4)");
 
-  if (planTripBtn) {
-    planTripBtn.addEventListener("click", () => {
-      scrollToSection(".services");
-    });
-  }
+const supabaseUrl = "https://zatqfqedqgfjyunouzoo.supabase.co";
+const supabaseKey = "sb_publishable_oKWsgEpOBKI10F7fBHXMtA_tdBw7XgZ";
+const supabase = createClient(supabaseUrl, supabaseKey);
 
-  if (exploreBtn) {
-    exploreBtn.addEventListener("click", () => {
-      alert("Explore Destinations feature coming soon 🚀");
-    });
-  }
+/* AUTH */
+window.signup = async () => {
+  const email = email.value;
+  const password = password.value;
 
-  if (navHome) {
-    navHome.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  }
+  const { error } = await supabase.auth.signUp({ email, password });
+  if (error) alert(error.message);
+  else alert("Signup successful!");
+};
 
-  if (navPlan) {
-    navPlan.addEventListener("click", () => {
-      scrollToSection(".services");
-    });
-  }
+window.login = async () => {
+  const email = email.value;
+  const password = password.value;
 
-  if (navExplore) {
-    navExplore.addEventListener("click", () => {
-      alert("Explore page coming soon 🌍");
-    });
-  }
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) alert(error.message);
+  else location.href = "explore.html";
+};
 
-  if (navVolunteer) {
-    navVolunteer.addEventListener("click", () => {
-      alert("Volunteer registration coming soon 🤝");
-    });
-  }
-});
+window.logout = async () => {
+  await supabase.auth.signOut();
+  location.href = "index.html";
+};
 
-/* FLOATING IMAGE PARALLAX EFFECT */
-window.addEventListener("scroll", () => {
-  const images = document.querySelectorAll(".floating-images img");
-  let scrollValue = window.scrollY;
+/* EXPLORE */
+const places = [
+  { name: "Taj Mahal", cost: "₹3000", img: "images/taj.jpg" },
+  { name: "Jaipur", cost: "₹2500", img: "images/jaipur.jpg" },
+  { name: "Varanasi", cost: "₹2000", img: "images/varanasi.jpg" }
+];
 
-  images.forEach((img, index) => {
-    img.style.transform = `translateY(${scrollValue * 0.05}px) rotate(${index % 2 === 0 ? 3 : -3}deg)`;
+window.loadDestinations = () => {
+  const box = document.getElementById("destinations");
+  places.forEach(p => {
+    box.innerHTML += `
+      <div class="card">
+        <img src="${p.img}">
+        <h3>${p.name}</h3>
+        <p>${p.cost}</p>
+        <button onclick="selectPlace('${p.name}','${p.cost}')">
+          Plan Trip
+        </button>
+      </div>
+    `;
   });
-});
+};
 
-/* SIMPLE FADE-IN ON SCROLL */
-const observer = new IntersectionObserver(
-  entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = "1";
-        entry.target.style.transform = "translateY(0)";
-      }
-    });
-  },
-  { threshold: 0.2 }
-);
+window.selectPlace = (name, cost) => {
+  localStorage.setItem("place", name);
+  localStorage.setItem("cost", cost);
+  location.href = "plan.html";
+};
 
-document.querySelectorAll(".service-card, .hero-content").forEach(el => {
-  el.style.opacity = "0";
-  el.style.transform = "translateY(40px)";
-  el.style.transition = "all 0.6s ease";
-  observer.observe(el);
-});
+/* PLAN */
+window.loadPlan = () => {
+  placeName.innerText =
+    localStorage.getItem("place") +
+    " | Cost " +
+    localStorage.getItem("cost");
 
-/* SIGN IN BUTTON */
-const signInBtn = document.querySelector(".btn");
-if (signInBtn) {
-  signInBtn.addEventListener("click", () => {
-    alert("Sign In feature will be connected with backend 🔐");
-  });
-}
+  services.innerHTML = `
+    <li>🏥 Hospital Nearby</li>
+    <li>🤝 NGO Support</li>
+    <li>🗺️ Route Assistance</li>
+  `;
+};
+
+window.saveDisability = async () => {
+  const user = (await supabase.auth.getUser()).data.user;
+  await supabase.from("disability").insert([{
+    user_id: user.id,
+    disability: disability.value,
+    needs: needs.value
+  }]);
+  alert("Saved!");
+};

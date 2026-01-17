@@ -14,12 +14,12 @@
   <nav class="navbar">
     <div class="logo">🛡️ Knight Guide</div>
     <ul>
-      <li>Home</li>
-      <li>Plan Trip</li>
-      <li>Explore</li>
-      <li>Volunteers</li>
-      <li class="btn">Sign In</li>
-    </ul>
+      <li onclick="location.href='index.html'">Home</li>
+      <li onclick="location.href='explore.html'">Explore</li>
+      <li onclick="location.href='plan.html'" id="planTripNav">Plan Trip</li>
+      <li onclick="location.href='volunteers.html'">Volunteers</li>
+      <li class="btn" id="signInBtn" onclick="location.href='login.html'">Sign In</li>
+      </ul>
   </nav>
 
   <!-- HERO SECTION -->
@@ -56,7 +56,7 @@
         </p>
 
         <div class="hero-buttons">
-          <button class="primary">Plan Your Trip</button>
+          <button class="primary" id="planTripBtn">Plan Your Trip</button>
           <button class="secondary">Explore Destinations</button>
         </div>
       </div>
@@ -87,7 +87,9 @@
     </div>
   </section>
 
-  <script src="script.js"></script>
+  <!-- IMPORTANT: SUPABASE NEEDS MODULE -->
+  <script type="module" src="script.js"></script>
+
 </body>
 
 </html>
