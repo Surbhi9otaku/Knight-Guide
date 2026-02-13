@@ -1,31 +1,61 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <title>Explore</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <title>Explore | Knight Guide</title>
+  <link rel="stylesheet" href="explore.css">
 </head>
+<body>
 
-<body onload="loadDestinations()">
+<nav class="navbar">
+  <div class="logo">🛡️ Knight Guide</div>
+  <ul>
+    <li onclick="location.href='index.html'">Home</li>
+    <li onclick="location.href='explore.html'">Explore</li>
+    <li onclick="location.href='plan.html'">Plan Trip</li>
+    <li onclick="location.href='volunteers.html'">Volunteers</li>
+    <li class="btn" onclick="location.href='login.html'">Sign In</li>
+  </ul>
+</nav>
 
-  <nav class="navbar">
-    <div class="logo">🛡️ Knight Guide</div>
-    <ul>
-      <li onclick="location.href='index.html'">Home</li>
-      <li onclick="location.href='explore.html'">Explore</li>
-      <li onclick="location.href='plan.html'" id="planTripNav">Plan Trip</li>
-      <li onclick="location.href='volunteers.html'">Volunteers</li>
-      <li class="btn" id="signInBtn" onclick="location.href='login.html'">Sign In</li>
-      </ul>
-  </nav>
+<div class="page-title">
+  <h1>Explore Destinations in India</h1>
+  <p>Accessible • Safe • Assisted Travel</p>
+</div>
 
-  <h1>Explore Destinations 🇮🇳</h1>
+<div class="explore-container">
 
-  <div id="destinations" class="grid"></div>
+  <div class="destination-card">
+    <img src="images/img5.jpg">
+    <div class="card-content">
+      <h3>Taj Mahal</h3>
+      <p>Agra, Uttar Pradesh</p>
+      <div class="price">₹3000</div>
+      <button onclick="location.href='plan.html'">Plan Trip</button>
+    </div>
+  </div>
 
-  <button onclick="logout()">Logout</button>
+  <div class="destination-card">
+    <img src="images/jaipur.jpg">
+    <div class="card-content">
+      <h3>Jaipur</h3>
+      <p>Rajasthan</p>
+      <div class="price">₹2500</div>
+      <button onclick="location.href='plan.html'">Plan Trip</button>
+    </div>
+  </div>
 
-  <script src="script.js" type="module"></script>
+  <div class="destination-card">
+    <img src="images/varanasi.jpg">
+    <div class="card-content">
+      <h3>Varanasi</h3>
+      <p>Uttar Pradesh</p>
+      <div class="price">₹2000</div>
+      <button onclick="location.href='plan.html'">Plan Trip</button>
+    </div>
+  </div>
+
+</div>
+
 </body>
-
 </html>
