@@ -10,7 +10,7 @@ body {
   background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center/cover;
 }
 
-/* NAVBAR */
+/* === NAVBAR === */
 .navbar {
   position: fixed;
   top: 0;
@@ -46,7 +46,7 @@ body {
   border-radius: 20px;
 }
 
-/* LOGIN BACKGROUND CENTER */
+/* === LOGIN BACKGROUND CENTER === */
 .login-bg {
   height: 100vh;
   display: flex;
@@ -55,7 +55,7 @@ body {
   padding-top: 80px;
 }
 
-/* GLASS CARD */
+/* === GLASS CARD === */
 .auth-card {
   width: 350px;
   padding: 40px 30px;
@@ -67,7 +67,7 @@ body {
   color: white;
 }
 
-/* TABS */
+/* === TABS === */
 .tabs {
   display: flex;
   justify-content: space-between;
@@ -91,7 +91,7 @@ body {
   color: #00bfff;
 }
 
-/* INPUTS */
+/* === INPUTS === */
 .auth-card input {
   width: 100%;
   padding: 12px;
@@ -107,7 +107,7 @@ body {
   color: rgba(255,255,255,0.7);
 }
 
-/* BUTTON */
+/* === BUTTON === */
 .auth-btn {
   width: 100%;
   padding: 12px;
@@ -125,7 +125,7 @@ body {
   transform: scale(1.05);
 }
 
-/* HIDDEN */
+/* === HIDDEN === */
 .hidden {
   display: none;
 }

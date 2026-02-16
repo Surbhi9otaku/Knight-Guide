@@ -19,44 +19,44 @@
     </ul>
   </nav>
 
-  <!-- LOGIN BACKGROUND -->
-<div class="login-bg">
-  <div class="auth-card">
 
-    <div class="tabs">
-      <button class="active" onclick="showLogin()">Login</button>
-      <button onclick="showSignup()">Signup</button>
+  <div class="login-bg">
+    <div class="auth-card">
+
+      <div class="tabs">
+        <button class="active" onclick="showLogin()">Login</button>
+        <button onclick="showSignup()">Signup</button>
+      </div>
+
+
+      <div id="loginForm">
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button class="auth-btn">Login</button>
+      </div>
+
+      <div id="signupForm" class="hidden">
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button class="auth-btn">Create Account</button>
+      </div>
+
     </div>
-
-    <!-- LOGIN FORM -->
-    <div id="loginForm">
-      <input type="email" placeholder="Email">
-      <input type="password" placeholder="Password">
-      <button class="auth-btn">Login</button>
-    </div>
-
-    <!-- SIGNUP FORM -->
-    <div id="signupForm" class="hidden">
-      <input type="text" placeholder="Full Name">
-      <input type="email" placeholder="Email">
-      <input type="password" placeholder="Password">
-      <button class="auth-btn">Create Account</button>
-    </div>
-
   </div>
-</div>
 
-<script>
-  function showLogin() {
-    document.getElementById("loginForm").style.display = "block";
-    document.getElementById("signupForm").style.display = "none";
-  }
+  <script>
+    function showLogin() {
+      document.getElementById("loginForm").style.display = "block";
+      document.getElementById("signupForm").style.display = "none";
+    }
 
-  function showSignup() {
-    document.getElementById("loginForm").style.display = "none";
-    document.getElementById("signupForm").style.display = "block";
-  }
-</script>
+    function showSignup() {
+      document.getElementById("loginForm").style.display = "none";
+      document.getElementById("signupForm").style.display = "block";
+    }
+  </script>
 
 </body>
+
 </html>
